@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventario por Unidades · Servicio Integral V&amp;V</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="franja-seguridad"></div>
+
+  <header class="encabezado">
+    <div class="marca">
+      <p class="kicker">Sistema de recepción y entrega de vehículos</p>
+      <h1>Servicio Integral V&amp;V</h1>
+    </div>
+    <nav>
+      <a href="index.html">Recepción</a>
+      <a href="trabajos.html">Trabajos</a>
+      <a href="autorizacion.html">Autorización</a>
+      <a href="salida.html">Orden de salida</a>
+      <a href="consulta.html">Consultar expediente</a>
+      <a href="admin.html">Administración</a>
+      <a href="inventario.html" aria-current="page">Inventario</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="boleto-folio" style="margin-bottom: 24px;">
+      <div>
+        <p class="etiqueta">Folio de inventario</p>
+        <p class="folio" id="folio-inventario-preview">INV-2026-000001</p>
+      </div>
+      <span class="sello-estado">Independiente de vehículos</span>
+    </div>
+
+    <p class="texto-ayuda" style="margin: -12px 0 20px;">
+      Este apartado es para inventariar artículos sueltos (herramientas, refacciones, equipo) y
+      <strong>no necesita un folio de vehículo</strong>. Al guardar se genera un PDF sin código QR,
+      con la lista de artículos y la firma de quien entrega y quien recibe.
+    </p>
+
+    <form id="form-inventario" novalidate>
+
+      <!-- Datos generales -->
+      <section class="tarjeta">
+        <div class="tarjeta__cabecera">
+          <span class="tarjeta__num">01</span>
+          <h2>Datos generales</h2>
+        </div>
+        <div class="tarjeta__cuerpo grid-campos">
+          <div class="campo">
+            <label for="inv-lugar">Lugar / área (opcional)</label>
+            <input type="text" id="inv-lugar" placeholder="Bodega, área de refacciones, etc.">
+          </div>
+        </div>
+      </section>
+
+      <!-- Artículos -->
+      <section class="tarjeta">
+        <div class="tarjeta__cabecera">
+          <span class="tarjeta__num">02</span>
+          <h2>Artículos</h2>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <div id="lista-articulos"></div>
+          <button type="button" class="btn-agregar" id="btn-agregar-articulo">+ Agregar artículo</button>
+        </div>
+      </section>
+
+      <!-- Firmas -->
+      <section class="tarjeta">
+        <div class="tarjeta__cabecera">
+          <span class="tarjeta__num">03</span>
+          <h2>Firmas</h2>
+        </div>
+        <div class="tarjeta__cuerpo">
+          <div class="grid-firmas">
+
+            <div class="firma-bloque">
+              <p class="firma-bloque__titulo">Quien entrega</p>
+              <div class="campo" style="margin-bottom: 10px;">
+                <label for="entrega-nombre">Nombre</label>
+                <input type="text" id="entrega-nombre">
+              </div>
+              <canvas class="firma-lienzo" id="firma-entrega"></canvas>
+              <div class="firma-acciones">
+                <span class="texto-ayuda" style="margin:0;">Firma con el dedo o el mouse</span>
+                <button type="button" data-limpiar-firma="firma-entrega">Limpiar firma</button>
+              </div>
+            </div>
+
+            <div class="firma-bloque">
+              <p class="firma-bloque__titulo">Quien recibe</p>
+              <div class="campo" style="margin-bottom: 10px;">
+                <label for="recibe-nombre">Nombre</label>
+                <input type="text" id="recibe-nombre">
+              </div>
+              <canvas class="firma-lienzo" id="firma-recibe"></canvas>
+              <div class="firma-acciones">
+                <span class="texto-ayuda" style="margin:0;">Firma con el dedo o el mouse</span>
+                <button type="button" data-limpiar-firma="firma-recibe">Limpiar firma</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="barra-acciones">
+        <button type="button" class="btn btn-secundario" id="btn-limpiar-inventario">Limpiar formulario</button>
+        <button type="submit" class="btn btn-primario" id="btn-guardar-inventario">Generar PDF de inventario</button>
+      </div>
+
+    </form>
+  </main>
+
+  <footer class="pie-pagina">
+    Servicio Integral V&amp;V · Inventario por unidades
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/inventario.js"></script>
+</body>
+</html>
